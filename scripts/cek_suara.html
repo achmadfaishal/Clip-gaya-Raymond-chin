@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><script>
+// Decode the finished file and compare it with the planned mix and with the untouched voice.   ?name=FILE&sr=44100
+const log = m => fetch('/log', { method: 'POST', body: String(m) }), Q = new URLSearchParams(location.search);
+(async () => {
+  const f32 = async n => new Float32Array(await (await fetch('/out/' + n)).arrayBuffer()), mix = await f32('campuran.f32'), voice = await f32('suara_potong.f32'), R = +Q.get('sr');
+  const a = await new OfflineAudioContext(2, 1, R).decodeAudioData(await (await fetch('/out/' + encodeURIComponent(Q.get('name')))).arrayBuffer()), L = a.getChannelData(0), long = mix.length / 2 / R;
+  const like = (ref, at) => { let best = [-2, 0]; for (let lag = -2600; lag <= 2600; lag++) { let xy = 0, xx = 0, yy = 0; for (let i = 0; i < R; i += 7) { const x = ref[(at * R + i) * 2] || 0, y = L[at * R + i + lag] || 0; xy += x * y; xx += x * x; yy += y * y; } const k = xy / Math.sqrt(xx * yy + 1e-12); if (k > best[0]) best = [k, lag]; } return `${(best[1] / R * 1000).toFixed(1)} ms/${best[0].toFixed(3)}`; };
+  const db = (g, n) => { let s = 0; for (let i = 0; i < n; i++) s += g(i) ** 2; return (10 * Math.log10(s / n)).toFixed(2); }, n = Math.min(L.length, mix.length / 2), at = [.04, .35, .65, .93].map(x => Math.max(0, Math.floor((long - 1.2) * x))); let pk = 0; for (const x of L) pk = Math.max(pk, Math.abs(x));
+  await log(`suara ${a.duration.toFixed(2)} s, ${a.sampleRate} Hz | geser terhadap campuran: ${at.map(t => like(mix, t)).join(', ')} | keras: suara asli ${db(i => voice[i * 2], n)}, hasil ${db(i => L[i], n)} dB | puncak ${pk.toFixed(3)}`);
+  await fetch('/done', { method: 'POST' });
+})().catch(e => log('ERROR ' + e.stack));
+</script>

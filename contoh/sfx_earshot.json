@@ -1,0 +1,23 @@
+{"sounds":[
+{"name":"coret1","want":"a thin quick swish","sound":"swish/flick","seed":0},
+{"name":"coret2","want":"a thin quick swish","sound":"swish/flick","seed":1},
+{"name":"coret3","want":"a thin quick swish","sound":"swish/flick","seed":2},
+{"name":"papan","want":"a wooden sign knocked","sound":"hit/wood"},
+{"name":"gulung","recipe":{"name":"gulung","says":"a metal roller shutter pulled down","layers":[{"sound":"garage_door/open","cut":[3.0,3.75],"fade_in":0.05,"fade_out":0.06}]}},
+{"name":"tahan","want":"a metal gate stops","sound":"thump/door"},
+{"name":"mahkota","want":"a whoosh thrown","sound":"whoosh/fast","seed":0},
+{"name":"koin1","want":"a coin ringing","sound":"note/coin","seed":0},
+{"name":"koin2","want":"a coin ringing","sound":"note/coin","seed":1},
+{"name":"koin3","want":"a coin ringing","sound":"note/coin","seed":2},
+{"name":"segenggam","want":"a handful of coins","sound":"coins/handful"},
+{"name":"sedotan","recipe":{"name":"sedotan","says":"light plastic sticks tossed and clattering","layers":[{"sound":"clave/click","pitch":3,"gain":0,"scatter":{"rate":22,"dur":0.7,"pitch":4,"gain":10}},{"sound":"swish/soft","gain":-6}]}},
+{"name":"ketik","want":"soft typing on a keyboard","sound":"type/run"},
+{"name":"lembar1","want":"a page turned","sound":"paper/card","seed":0},
+{"name":"lembar2","want":"a page turned","sound":"paper/card","seed":1},
+{"name":"lembar3","want":"a page turned","sound":"paper/card","seed":2},
+{"name":"langkah1","want":"a footstep on gravel","sound":"step/powder","seed":0},
+{"name":"langkah2","want":"a footstep on gravel","sound":"step/powder","seed":1},
+{"name":"langkah3","want":"a footstep on gravel","sound":"step/powder","seed":2},
+{"name":"lanjut","want":"a soft sweep of air","sound":"whoosh/sweep"},
+{"name":"ombak","want":"waves on a sandy beach","sound":"waves/sand","dur":4}
+]}

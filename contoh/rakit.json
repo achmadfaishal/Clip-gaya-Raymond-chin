@@ -1,0 +1,12 @@
+{
+ "sumber": {"a": "D:/rekaman/podcast.mp4"},
+ "transkrip": {"a": "D:/rekaman/podcast.json"},
+ "bagian": [
+  {"nama": "hook", "sumber": "a", "mulai": 61.36, "selesai": 62.90},
+  {"nama": "cerita", "sumber": "a", "mulai": 82.95, "selesai": 84.90, "hening": 0.06},
+  {"nama": "penutup", "sumber": "a", "mulai": 58.32, "selesai": 60.66}
+ ],
+ "gelapkan": [
+  {"sumber": "a", "mulai": 0, "selesai": 90, "sudut": [[1408, 274], [1707, 283], [1709, 488], [1410, 484]]}
+ ]
+}
